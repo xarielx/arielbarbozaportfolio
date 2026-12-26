@@ -79,13 +79,20 @@ h1 { font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 0.98; font-weight: 80
 .manual > * { max-width: 92ch; }
 .manual a { color: #a7adff; }
 .manual h2 { margin: 2.6em 0 0.7em; font-size: 1rem; font-weight: 800; }
-.manual h2:first-child { margin-top: 0; }
+.manual h2:first-of-type { margin-top: 0; }
 .manual section { padding-left: clamp(0px, 4vw, 6ch); }
 .manual h3 { font-size: 1rem; font-weight: 700; }
 .manual section p + h3, .manual li + li { margin-top: 1.3em; }
 .manual ul { list-style: none; padding: 0; }
 .manual .plain li + li { margin-top: 0.3em; }
 .manual .when { color: #b9bfdc; }
+.manual p + p, .manual dl { margin-top: 1em; }
+.manual dl { display: grid; grid-template-columns: minmax(12ch, auto) minmax(0, 1fr); gap: 0.4em 3ch; }
+.manual dt { color: #b9bfdc; }
+.manual .points { margin-top: 0.4em; }
+.manual .points li { position: relative; margin: 0; padding-left: 2ch; }
+.manual .points li::before { content: '-'; position: absolute; left: 0; color: #a7adff; }
+.manual .photo { float: right; width: clamp(120px, 16vw, 220px); height: auto; margin: 0 0 24px 32px; }
 
 @media (max-width: 700px) {
     body { font-size: 0.82rem; }
@@ -93,6 +100,9 @@ h1 { font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 0.98; font-weight: 80
     .portrait { font-size: min(2vw, 1.2svh); }
     .row { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .row:not(:first-child) { margin-top: 6px; }
+    .manual dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .manual dd + dt { margin-top: 0.8em; }
+    .manual .photo { float: none; display: block; margin: 0 0 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; transition: none !important; }
