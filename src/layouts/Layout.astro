@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/martian-mono/wdth.css'
+import '@fontsource-variable/inter'
 import '../styles/global.css'
 import { site } from '../data/record'
 
@@ -20,11 +20,11 @@ const cardText = `${site.name}, ${site.role} at ${site.employer}`
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
         <link rel="apple-touch-icon" href="/favicon.jpg" />
         <link rel="canonical" href={canonical} />
-        <meta name="theme-color" content="#e6e8f0" />
+        <meta name="theme-color" content="#020617" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="author" content={site.name} />
@@ -50,7 +50,18 @@ const cardText = `${site.name}, ${site.role} at ${site.employer}`
         <meta name="twitter:image" content={card} />
         <meta name="twitter:image:alt" content={cardText} />
         {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-        <script is:inline>document.documentElement.classList.add('js')</script>
+        <script is:inline>
+            // Set the theme before the first paint, so the page does not flash.
+            {
+                let saved = null
+                try {
+                    saved = localStorage.getItem('theme')
+                } catch {}
+                const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+                document.documentElement.classList.toggle('dark', dark)
+                document.documentElement.classList.add('js')
+            }
+        </script>
     </head>
     <body>
         <slot />
