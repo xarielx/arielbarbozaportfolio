@@ -152,7 +152,7 @@ export const roles = [
         org: 'U.S. Army',
         place: 'Fort Bliss, Texas',
         points: [
-            'Gunner and tank commander on the M1A2 Abrams, responsible for $6.2M in equipment.',
+            'Gunner on the M1A2 Abrams, responsible for $6.2M in equipment.',
             'Led, supervised and served in an M1 armor unit in offensive and defensive combat operations.',
             'Led three soldiers: combat readiness, training and daily operations.',
             'President of Better Opportunities for Single Soldiers. Improved morale and welfare for more than 500 soldiers.',
@@ -316,7 +316,7 @@ export const faq = [
     },
     {
         q: 'Is Ariel Barboza a U.S. Army veteran?',
-        a: 'Yes. Ariel Barboza served in the U.S. Army from 2012 to 2016 as a 19K M1 Armor Crewman at Fort Bliss, Texas. He was a gunner and tank commander on the M1A2 Abrams main battle tank. His honors include the General George S. Patton Jr. Award, Excellence in Armor and the Army Achievement Medal.',
+        a: 'Yes. Ariel Barboza served in the U.S. Army from 2012 to 2016 as a 19K M1 Armor Crewman at Fort Bliss, Texas. He was a gunner on the M1A2 Abrams main battle tank. His honors include the General George S. Patton Jr. Award, Excellence in Armor and the Army Achievement Medal.',
     },
     {
         q: 'Where did Ariel Barboza study?',
