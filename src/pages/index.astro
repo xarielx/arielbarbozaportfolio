@@ -1,26 +1,99 @@
 ---
+import portrait from '../data/portrait.txt?raw'
+import { education, honors, life, roles, site, summary, work } from '../data/record'
 import Layout from '../layouts/Layout.astro'
-import Header from '../components/Header.astro'
-import Hero from '../components/Hero.astro'
-import Statistics from '../components/Statistics.astro'
-import About from '../components/About.astro'
-import Skills from '../components/Skills.astro'
-import Career from '../components/Career.astro'
-import Projects from '../components/Projects.astro'
-import Contact from '../components/Contact.astro'
-import Footer from '../components/Footer.astro'
 ---
 
 <Layout>
-    <Header />
-    <main id="main-content">
-        <Hero />
-        <Statistics />
-        <About />
-        <Skills />
-        <Career />
-        <Projects />
-        <Contact />
+    <a class="skip" href="#manual">Skip to the manual</a>
+    <main>
+        <div class="shell" id="shell">
+            <div class="log" id="log" role="log" tabindex="0" aria-label="Conversation">
+                <div class="banner">
+                    <pre class="portrait" role="img" aria-label="Portrait of Ariel Barboza, drawn in text">{portrait}</pre>
+                    <div>
+                        <h1>Ariel Barboza</h1>
+                        <p class="intro">
+                            AI Engineering Manager at Lockheed Martin. This page is a command line. Ask it a question, or type / for commands.
+                        </p>
+                        <div class="starts js-only">
+                            <button type="button" data-run="What have you built?">What have you built?</button>
+                            <button type="button" data-run="/sparql">Query my career</button>
+                            <button type="button" data-run="/coaster">Ride a coaster</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dock">
+                <div class="menu" id="menu" role="listbox" aria-label="Commands" hidden></div>
+                <form class="prompt js-only" id="prompt">
+                    <input
+                        id="input"
+                        aria-label="Ask a question or type a command"
+                        placeholder="Why ontologies?"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        enterkeyhint="send"
+                        role="combobox"
+                        aria-expanded="false"
+                        aria-controls="menu"
+                        aria-autocomplete="list"
+                    />
+                </form>
+                <div class="bar js-only">
+                    <p id="status" role="status"></p>
+                    <button class="mode" id="mode" type="button" role="switch" aria-checked="false"><i></i>Enterprise mode</button>
+                </div>
+                <noscript><p>Turn on JavaScript to use the command line. The manual below has everything.</p></noscript>
+            </div>
+        </div>
+
+        <article class="manual" id="manual" tabindex="-1">
+            <h2>NAME</h2>
+            <section><p>ariel: leads AI engineering teams, builds ontologies, rides coasters</p></section>
+
+            <h2>DESCRIPTION</h2>
+            <section><p>{summary}</p></section>
+
+            <h2>WORK</h2>
+            <section>
+                {work.map((item) => (<><h3>{item.title}</h3><p>{item.detail}</p></>))}
+            </section>
+
+            <h2>HISTORY</h2>
+            <section>
+                <ul>
+                    {roles.map((role) => (
+                        <li>
+                            <h3>{role.title}</h3>
+                            <p class="when">{role.org}, {role.years}</p>
+                            <p>{role.detail}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <h2>EDUCATION</h2>
+            <section><ul class="plain">{education.map((item) => <li>{item}</li>)}</ul></section>
+
+            <h2>HONORS</h2>
+            <section><ul class="plain">{honors.map((item) => <li>{item}</li>)}</ul></section>
+
+            <h2>OFF THE CLOCK</h2>
+            <section><p>{life}</p></section>
+
+            <h2>SEE ALSO</h2>
+            <section>
+                <p>
+                    <a href={`mailto:${site.email}`}>{site.email}</a><br />
+                    <a href={site.linkedin}>LinkedIn</a><br />
+                    <a href={site.github}>GitHub</a>
+                </p>
+            </section>
+        </article>
     </main>
-    <Footer />
+    <script>
+        import '../cli/terminal'
+    </script>
 </Layout>
