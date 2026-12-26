@@ -1,0 +1,8 @@
+# Netlify builds a preview for each pull request.
+# The live site is deployed to GitHub Pages by .github/workflows/deploy.yml.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
