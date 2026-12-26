@@ -1,4 +1,4 @@
-import { education, honors, life, roles, site, summary, triples, work } from '../data/record'
+import { certifications, education, honors, life, role, roles, site, skills, summary, triples, work } from '../data/record'
 import { EXAMPLE, select } from './sparql'
 
 export type Line =
@@ -17,26 +17,54 @@ export interface Answer {
 export const commands: { name: string; hint: string }[] = [
     { name: '/work', hint: 'What I built and what it changed' },
     { name: '/career', hint: 'Tank crew to AI engineering' },
+    { name: '/skills', hint: 'AI, ontologies, software, leadership' },
+    { name: '/defense', hint: 'Lockheed Martin and the U.S. Army' },
+    { name: '/army', hint: 'Four years on an M1A2 Abrams' },
     { name: '/sparql', hint: 'Query my career graph' },
     { name: '/coaster', hint: 'Ride one in the terminal' },
     { name: '/penalty', hint: 'Take a shot: left, center or right' },
     { name: '/life', hint: 'Coffee, surf, coasters, match days' },
     { name: '/agi', hint: 'Check for general intelligence' },
     { name: '/enterprise', hint: 'Show the evidence for each answer' },
-    { name: '/education', hint: 'Degrees and honors' },
+    { name: '/education', hint: 'Degrees, certifications and honors' },
     { name: '/contact', hint: 'Email, LinkedIn, GitHub' },
     { name: '/clear', hint: 'Start over' },
 ]
 
 const say = (lines: Line[], ...sources: string[]): Answer => ({ lines, sources })
+const army = role('army')
 
 export const topics: Record<string, () => Answer> = {
-    about: () => say([summary, 'I started on help desks in Costa Rica and spent four years on an M1 tank crew. I work in English and Spanish.'], 'record.summary', 'record.roles'),
+    about: () => say([summary, 'I started on help desks in Costa Rica and spent four years on an M1A2 Abrams tank crew. I work in English and Spanish.'], 'record.summary', 'record.roles'),
     work: () => say(work.flatMap((item): Line[] => [{ head: item.title }, item.detail]), 'record.work'),
     career: () => say(roles.map((role): Line => ({ row: [role.years, `${role.title}, ${role.org}`] })), 'record.roles'),
-    now: () => say([{ head: `${roles[0].title}, ${roles[0].org}` }, roles[0].detail], 'record.roles[0]'),
-    army: () => say([{ head: `${roles[5].title}, ${roles[5].org}` }, roles[5].detail, `Honors: ${honors.join(', ')}.`], 'record.roles[5]', 'record.honors'),
-    education: () => say([{ head: 'Degrees' }, ...education, { head: 'Honors' }, ...honors], 'record.education', 'record.honors'),
+    now: () => say([{ head: `${roles[0].title}, ${roles[0].org}` }, ...roles[0].points], 'record.roles[0]'),
+    army: () => say([{ head: `${army.title}, ${army.org}, ${army.place}` }, ...army.points, `Honors: ${honors.join(', ')}.`], 'record.roles.army', 'record.honors'),
+    defense: () =>
+        say(
+            [
+                'I have worked at Lockheed Martin, a global aerospace and defense company, since 2019. I started as an intern, became a staff engineer, and now manage AI engineering.',
+                'Before that, I served four years in the U.S. Army on an M1A2 Abrams tank crew.',
+                'Enterprise results: one ETL pipeline in place of more than 500 manual reports, 18 to 22% better velocity across Agile teams, and time to delivery down by 20%.',
+                { run: '/career', label: 'See each role' },
+                { run: '/army', label: 'See the Army years' },
+            ],
+            'record.roles',
+        ),
+    education: () =>
+        say(
+            [
+                { head: 'Degrees' },
+                ...education.map((item) => `${item.name}, ${item.school}`),
+                { head: 'Certifications' },
+                ...certifications,
+                { head: 'Honors' },
+                ...honors,
+            ],
+            'record.education',
+            'record.certifications',
+            'record.honors',
+        ),
     ontology: () =>
         say(
             [
@@ -50,11 +78,11 @@ export const topics: Record<string, () => Answer> = {
         say(
             [
                 'I lead AI engineering teams now. Before that I was Release Train Engineer for more than 50 developers, coached 10 of them, and ran 10 Agile teams.',
-                'First leadership job: gunner and tank commander, with $6.2M in equipment.',
+                'First leadership job: gunner and tank commander on an M1A2 Abrams, with $6.2M in equipment.',
             ],
             'record.roles',
         ),
-    stack: () => say(['Python, Django, Docker, Kubernetes, SQL, NLP, LLMs, ontologies and knowledge graphs.'], 'record.work', 'record.triples'),
+    skills: () => say(skills.flatMap((group): Line[] => [{ head: group.area }, group.items.join(', ')]), 'record.skills'),
     contact: () =>
         say(
             [
@@ -88,14 +116,15 @@ export const topics: Record<string, () => Answer> = {
 const words: [keyof typeof topics & string, RegExp][] = [
     ['agi', /\bagi\b|general intelligence|sentient|conscious|are you (real|an? (ai|bot|llm))|chatgpt|\bclaude\b|\bgrok\b/g],
     ['hola', /\bhola\b|español|spanish|quién|habla/g],
-    ['contact', /contact|e-?mail|reach|linkedin|github|hire|hiring|talk to/g],
-    ['army', /army|tank|veteran|military|soldier|fort bliss|patton|m1\b/g],
+    ['contact', /contact|e-?mail|reach|linkedin|github|hire|hiring|recruit|clearance|salary|availab|talk to/g],
+    ['army', /army|tank|veteran|military|soldier|fort bliss|patton|m1|abrams|armor|19k/g],
     ['life', /coaster|coffee|surf|costa ric|soccer|football|hobb|fun\b|weekend|sport|free time|outside work|travel|hilary|theme park/g],
     ['ontology', /ontolog|knowledge graph|\bgraph\b|semantic|sparql|\bowl\b|triple/g],
     ['work', /project|built|build|work on|agilepulse|twin gen|etl|ship|portfolio|impact/g],
+    ['defense', /defen[cs]e|aerospace|mission|enterprise|transformation|moderni[sz]/g],
     ['leadership', /lead|manag|team|coach|mentor|people|scrum|agile|release train/g],
-    ['education', /school|degree|educat|cornell|florida|mba|universit|study|studied|award|honor/g],
-    ['stack', /stack|python|language|tools?\b|kubernetes|docker|django|tech/g],
+    ['education', /school|degree|educat|cornell|mba|meng|universit|study|studied|award|honor|certif/g],
+    ['skills', /skill|stack|python|language|tools?\b|kubernetes|docker|django|tech|expert|\bllms?\b|machine learning|\bml\b|\bnlp\b/g],
     ['now', /now\b|current|today|lockheed|job|role/g],
     ['career', /career|history|experience|resume|\bcv\b|before|background|timeline/g],
     ['about', /who|about|ariel|yourself|you\b|hello|\bhi\b|hey/g],

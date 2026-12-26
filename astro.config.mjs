@@ -3,5 +3,5 @@ import sitemap from '@astrojs/sitemap'
 
 export default defineConfig({
     site: 'https://arielbarboza.com',
-    integrations: [sitemap()],
+    integrations: [sitemap({ lastmod: new Date() })],
 })

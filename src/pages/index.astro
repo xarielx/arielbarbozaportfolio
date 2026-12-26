@@ -1,10 +1,14 @@
 ---
 import portrait from '../data/portrait.txt?raw'
-import { education, honors, life, roles, site, summary, work } from '../data/record'
+import { bio, certifications, education, facts, faq, honors, life, roles, site, skills, work } from '../data/record'
+import { graph } from '../data/schema'
 import Layout from '../layouts/Layout.astro'
+
+const photo = '/images/ariel_barboza.jpg'
+const schema = graph(site.url + photo, new Date().toISOString())
 ---
 
-<Layout>
+<Layout schema={schema}>
     <a class="skip" href="#manual">Skip to the manual</a>
     <main>
         <div class="shell" id="shell">
@@ -14,7 +18,7 @@ import Layout from '../layouts/Layout.astro'
                     <div>
                         <h1>Ariel Barboza</h1>
                         <p class="intro">
-                            AI Engineering Manager at Lockheed Martin. This page is a command line. Ask it a question, or type / for commands.
+                            AI Engineering Manager at Lockheed Martin. U.S. Army veteran. This page is a command line. Ask it a question, or type / for commands.
                         </p>
                         <div class="starts js-only">
                             <button type="button" data-run="What have you built?">What have you built?</button>
@@ -50,35 +54,66 @@ import Layout from '../layouts/Layout.astro'
         </div>
 
         <article class="manual" id="manual" tabindex="-1">
+            <img
+                class="photo"
+                src={photo}
+                width="880"
+                height="1100"
+                loading="lazy"
+                decoding="async"
+                alt={`${site.name}, ${site.role} at ${site.employer}`}
+            />
             <h2>NAME</h2>
-            <section><p>ariel: leads AI engineering teams, builds ontologies, rides coasters</p></section>
+            <section>
+                <p>ariel barboza: {site.role} at {site.employer}. Leads AI engineering teams, builds ontologies and knowledge graphs, rides coasters.</p>
+            </section>
 
             <h2>DESCRIPTION</h2>
-            <section><p>{summary}</p></section>
+            <section>
+                {bio.map((paragraph) => <p>{paragraph}</p>)}
+                <dl>
+                    {facts.map(([name, value]) => (<><dt>{name}</dt><dd>{value}</dd></>))}
+                </dl>
+            </section>
 
-            <h2>WORK</h2>
+            <h2>EXPERTISE</h2>
+            <section>
+                <dl>
+                    {skills.map((group) => (<><dt>{group.area}</dt><dd>{group.items.join(', ')}</dd></>))}
+                </dl>
+            </section>
+
+            <h2>PROJECTS</h2>
             <section>
                 {work.map((item) => (<><h3>{item.title}</h3><p>{item.detail}</p></>))}
             </section>
 
-            <h2>HISTORY</h2>
+            <h2>EXPERIENCE</h2>
             <section>
                 <ul>
                     {roles.map((role) => (
-                        <li>
+                        <li id={role.id}>
                             <h3>{role.title}</h3>
-                            <p class="when">{role.org}, {role.years}</p>
-                            <p>{role.detail}</p>
+                            <p class="when">{role.org}. {role.place}. {role.years}.</p>
+                            <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>
                         </li>
                     ))}
                 </ul>
             </section>
 
             <h2>EDUCATION</h2>
-            <section><ul class="plain">{education.map((item) => <li>{item}</li>)}</ul></section>
+            <section><ul class="plain">{education.map((item) => <li>{item.name}, {item.school}</li>)}</ul></section>
+
+            <h2>CERTIFICATIONS</h2>
+            <section><ul class="plain">{certifications.map((item) => <li>{item}</li>)}</ul></section>
 
             <h2>HONORS</h2>
             <section><ul class="plain">{honors.map((item) => <li>{item}</li>)}</ul></section>
+
+            <h2>QUESTIONS</h2>
+            <section>
+                {faq.map((item) => (<><h3>{item.q}</h3><p>{item.a}</p></>))}
+            </section>
 
             <h2>OFF THE CLOCK</h2>
             <section><p>{life}</p></section>
@@ -87,8 +122,9 @@ import Layout from '../layouts/Layout.astro'
             <section>
                 <p>
                     <a href={`mailto:${site.email}`}>{site.email}</a><br />
-                    <a href={site.linkedin}>LinkedIn</a><br />
-                    <a href={site.github}>GitHub</a>
+                    <a href={site.linkedin} rel="me">LinkedIn</a><br />
+                    <a href={site.github} rel="me">GitHub</a><br />
+                    <a href="/llms.txt">llms.txt</a>, this record for AI assistants
                 </p>
             </section>
         </article>
