@@ -1,135 +1,134 @@
 ---
-import portrait from '../data/portrait.txt?raw'
-import { bio, certifications, education, facts, faq, honors, life, roles, site, skills, work } from '../data/record'
+import Header from '../components/Header.astro'
+import Icon from '../components/Icon.astro'
+import Portrait from '../components/Portrait.astro'
+import { bio, certifications, education, faq, honors, life, roles, site, skills, summary, timeline, work } from '../data/record'
 import { graph } from '../data/schema'
 import Layout from '../layouts/Layout.astro'
 
-const photo = '/images/ariel_barboza.jpg'
-const schema = graph(site.url + photo, new Date().toISOString())
+const schema = graph(`${site.url}/images/ariel_barboza.jpg`, new Date().toISOString())
+const rows = timeline.map((row) => ({ ...row, roles: roles.filter((role) => row.ids.includes(role.id)) }))
 ---
 
 <Layout schema={schema}>
-    <a class="skip" href="#manual">Skip to the manual</a>
-    <main>
-        <div class="shell" id="shell">
-            <div class="log" id="log" role="log" tabindex="0" aria-label="Conversation">
-                <div class="banner">
-                    <pre class="portrait" role="img" aria-label="Portrait of Ariel Barboza, drawn in text">{portrait}</pre>
-                    <div>
-                        <h1>Ariel Barboza</h1>
-                        <p class="intro">
-                            AI Engineering Manager at Lockheed Martin. U.S. Army veteran. This page is a command line. Ask it a question, or type / for commands.
-                        </p>
-                        <div class="starts js-only">
-                            <button type="button" data-run="What have you built?">What have you built?</button>
-                            <button type="button" data-run="/sparql">Query my career</button>
-                            <button type="button" data-run="/coaster">Ride a coaster</button>
-                        </div>
+    <a class="skip" href="#main">Skip to the content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+        <div class="hero" id="top">
+            <div class="wrap">
+                <div class="intro">
+                    <h1><span>{site.name}</span> {site.headline}</h1>
+                    <p class="lead">{summary}</p>
+                    <p class="creds">U.S. Army veteran. Cornell MEng. UF MBA.</p>
+                    <div class="actions">
+                        <a class="button" href="#contact">Connect</a>
+                        <a class="round" href={site.linkedin} rel="me" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+                        <a class="round" href={site.github} rel="me" aria-label="GitHub"><Icon name="github" /></a>
                     </div>
                 </div>
-            </div>
-            <div class="dock">
-                <div class="menu" id="menu" role="listbox" aria-label="Commands" hidden></div>
-                <form class="prompt js-only" id="prompt">
-                    <input
-                        id="input"
-                        aria-label="Ask a question or type a command"
-                        placeholder="Why ontologies?"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        spellcheck="false"
-                        enterkeyhint="send"
-                        role="combobox"
-                        aria-expanded="false"
-                        aria-controls="menu"
-                        aria-autocomplete="list"
-                    />
-                </form>
-                <div class="bar js-only">
-                    <p id="status" role="status"></p>
-                    <button class="mode" id="mode" type="button" role="switch" aria-checked="false"><i></i>Enterprise mode</button>
-                </div>
-                <noscript><p>Turn on JavaScript to use the command line. The manual below has everything.</p></noscript>
+                <Portrait />
             </div>
         </div>
 
-        <article class="manual" id="manual" tabindex="-1">
-            <img
-                class="photo"
-                src={photo}
-                width="880"
-                height="1100"
-                loading="lazy"
-                decoding="async"
-                alt={`${site.name}, ${site.role} at ${site.employer}`}
-            />
-            <h2>NAME</h2>
-            <section>
-                <p>ariel barboza: {site.role} at {site.employer}. Leads AI engineering teams, builds ontologies and knowledge graphs, rides coasters.</p>
-            </section>
+        <section id="projects">
+            <div class="wrap">
+                <h2>Projects</h2>
+                <div class="projects">
+                    {work.map((item) => (
+                        <article>
+                            <p class="figure"><strong>{item.figure}</strong> {item.unit}</p>
+                            <h3>{item.title}</h3>
+                            <p>{item.detail}</p>
+                            <p class="stack">{item.stack.join(', ')}</p>
+                        </article>
+                    ))}
+                </div>
+            </div>
+        </section>
 
-            <h2>DESCRIPTION</h2>
-            <section>
-                {bio.map((paragraph) => <p>{paragraph}</p>)}
-                <dl>
-                    {facts.map(([name, value]) => (<><dt>{name}</dt><dd>{value}</dd></>))}
-                </dl>
-            </section>
-
-            <h2>EXPERTISE</h2>
-            <section>
-                <dl>
-                    {skills.map((group) => (<><dt>{group.area}</dt><dd>{group.items.join(', ')}</dd></>))}
-                </dl>
-            </section>
-
-            <h2>PROJECTS</h2>
-            <section>
-                {work.map((item) => (<><h3>{item.title}</h3><p>{item.detail}</p></>))}
-            </section>
-
-            <h2>EXPERIENCE</h2>
-            <section>
-                <ul>
-                    {roles.map((role) => (
-                        <li id={role.id}>
-                            <h3>{role.title}</h3>
-                            <p class="when">{role.org}. {role.place}. {role.years}.</p>
-                            <ul class="points">{role.points.map((point) => <li>{point}</li>)}</ul>
+        <section id="career" class="tint">
+            <div class="wrap split">
+                <div>
+                    <h2>Career</h2>
+                    <p>From Army tank crew to AI engineering leadership. Open a role for the details.</p>
+                </div>
+                <ol class="timeline">
+                    {rows.map(({ roles, years, title, org }) => (
+                        <li>
+                            <details>
+                                <summary>
+                                    <span class="years">{years ?? roles[0].years}</span>
+                                    <span class="job"><strong>{title ?? roles[0].title}</strong> <span>{org ?? roles[0].org}</span></span>
+                                    <Icon name="plus" />
+                                </summary>
+                                {roles.map((role) => (
+                                    <div class="points" id={role.id}>
+                                        {title && <h3>{role.title}</h3>}
+                                        <p>{title ? `${role.org}. ${role.place}. ${role.years}.` : role.place}</p>
+                                        <ul>{role.points.map((point) => <li>{point}</li>)}</ul>
+                                    </div>
+                                ))}
+                            </details>
                         </li>
                     ))}
-                </ul>
-            </section>
+                </ol>
+            </div>
+        </section>
 
-            <h2>EDUCATION</h2>
-            <section><ul class="plain">{education.map((item) => <li>{item.name}, {item.school}</li>)}</ul></section>
+        <section id="skills">
+            <div class="wrap split">
+                <h2>Skills</h2>
+                <dl class="skills">
+                    {skills.map((group) => (
+                        <div>
+                            <dt>{group.area}</dt>
+                            <dd>{group.items.join(', ')}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
 
-            <h2>CERTIFICATIONS</h2>
-            <section><ul class="plain">{certifications.map((item) => <li>{item}</li>)}</ul></section>
+        <section id="about" class="tint">
+            <div class="wrap split">
+                <div>
+                    <h2>About</h2>
+                    <p>{life}</p>
+                </div>
+                <div class="about">
+                    <div>
+                        <h3>Education</h3>
+                        <ul>{education.map((item) => <li><strong>{item.school}</strong> {item.name}</li>)}</ul>
+                    </div>
+                    <div>
+                        <h3>Army honors</h3>
+                        <ul>{honors.map((item) => <li>{item}</li>)}</ul>
+                        <h3>Certifications</h3>
+                        <ul>{certifications.map((item) => <li>{item}</li>)}</ul>
+                    </div>
+                    <details class="more">
+                        <summary>Full bio and common questions <Icon name="plus" /></summary>
+                        {bio.map((paragraph) => <p>{paragraph}</p>)}
+                        {faq.map((item) => (<><h3>{item.q}</h3><p>{item.a}</p></>))}
+                    </details>
+                </div>
+            </div>
+        </section>
 
-            <h2>HONORS</h2>
-            <section><ul class="plain">{honors.map((item) => <li>{item}</li>)}</ul></section>
-
-            <h2>QUESTIONS</h2>
-            <section>
-                {faq.map((item) => (<><h3>{item.q}</h3><p>{item.a}</p></>))}
-            </section>
-
-            <h2>OFF THE CLOCK</h2>
-            <section><p>{life}</p></section>
-
-            <h2>SEE ALSO</h2>
-            <section>
-                <p>
-                    <a href={`mailto:${site.email}`}>{site.email}</a><br />
-                    <a href={site.linkedin} rel="me">LinkedIn</a><br />
-                    <a href={site.github} rel="me">GitHub</a><br />
-                    <a href="/llms.txt">llms.txt</a>, this record for AI assistants
-                </p>
-            </section>
-        </article>
+        <section id="contact">
+            <div class="wrap">
+                <h2>Let’s connect</h2>
+                <p>Open to conversations about AI engineering leadership and enterprise modernization.</p>
+                <div class="actions">
+                    <a class="button" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>
+                    <a class="button quiet" href={site.linkedin} rel="me"><Icon name="linkedin" />LinkedIn</a>
+                    <a class="button quiet" href={site.github} rel="me"><Icon name="github" />GitHub</a>
+                </div>
+            </div>
+        </section>
     </main>
-    <script>
-        import '../cli/terminal'
-    </script>
+    <footer class="wrap">
+        <p>© {new Date().getFullYear()} {site.name}</p>
+        <p>{site.city}, {site.region}</p>
+    </footer>
 </Layout>

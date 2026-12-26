@@ -23,7 +23,7 @@ export function brief() {
         '## Profile',
         '',
         `- [Full profile](${site.url}/llms-full.txt): the complete career record in Markdown, with experience, projects, skills, education and questions`,
-        `- [Website](${site.url}/): the same record as a web page, with an interactive command line`,
+        `- [Website](${site.url}/): the same record as a web page`,
         '',
         ...contact,
     ])

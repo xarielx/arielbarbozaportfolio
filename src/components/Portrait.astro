@@ -1,0 +1,31 @@
+---
+import { links, site } from '../data/record'
+
+/** The center of each node, as a percentage of the box. The order is the order of `links`. */
+const spots = [
+    [24, 11],
+    [77, 15],
+    [7, 51],
+    [93, 54],
+    [22, 89],
+    [75, 92],
+]
+---
+
+<div class="portrait">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {spots.map(([x, y]) => <line x1="50" y1="50" x2={x} y2={y} />)}
+    </svg>
+    <img
+        src="/images/ariel_barboza.jpg"
+        width="880"
+        height="1100"
+        fetchpriority="high"
+        alt={`${site.name}, ${site.role} at ${site.employer}`}
+    />
+    <ul>
+        {links.map(([relation, thing], i) => (
+            <li style={`left:${spots[i][0]}%;top:${spots[i][1]}%`}><span>{relation}</span> {thing}</li>
+        ))}
+    </ul>
+</div>

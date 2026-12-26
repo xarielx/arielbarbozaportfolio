@@ -1,10 +1,11 @@
 /**
  * The one source of facts.
- * The manual page, the command line, the structured data and the llms.txt files all read it.
+ * The home page, the structured data and the llms.txt files all read it.
  */
 export const site = {
     name: 'Ariel Barboza',
     role: 'AI Engineering Manager',
+    headline: 'AI & ML Engineering Leader',
     employer: 'Lockheed Martin',
     title: 'Ariel Barboza | AI Engineering Manager, Lockheed Martin',
     description:
@@ -18,7 +19,7 @@ export const site = {
     languages: ['English', 'Spanish'],
 }
 
-/** First person. The command line uses it. */
+/** First person. The first screen of the home page uses it. */
 export const summary =
     'I lead AI engineering teams at Lockheed Martin. I connect enterprise AI strategy with the engineering that makes it real: ontologies, knowledge graphs, machine learning and automation.'
 
@@ -151,7 +152,7 @@ export const roles = [
         org: 'U.S. Army',
         place: 'Fort Bliss, Texas',
         points: [
-            'Gunner and tank commander on the M1A2 Abrams, responsible for $6.2M in equipment.',
+            'Gunner on the M1A2 Abrams, responsible for $6.2M in equipment.',
             'Led, supervised and served in an M1 armor unit in offensive and defensive combat operations.',
             'Led three soldiers: combat readiness, training and daily operations.',
             'President of Better Opportunities for Single Soldiers. Improved morale and welfare for more than 500 soldiers.',
@@ -178,27 +179,64 @@ export const roles = [
     },
 ]
 
-export const role = (id: string) => roles.find((item) => item.id === id) ?? roles[0]
+/** One row each in the career timeline. A row with more than one role has its own title. */
+export const timeline: { ids: string[]; years?: string; title?: string; org?: string }[] = [
+    { ids: ['manager'] },
+    { ids: ['associate-manager'] },
+    { ids: ['staff-full-stack'] },
+    { ids: ['staff-project'] },
+    {
+        ids: ['senior-project', 'software-engineer', 'software-engineer-associate', 'intern'],
+        years: '2019 to 2023',
+        title: 'Intern to Senior Project Engineer',
+        org: 'Lockheed Martin, four roles',
+    },
+    { ids: ['army'] },
+    { ids: ['motif', 'amazon'], years: '2009 to 2012', title: 'IT Help Desk Technician', org: 'Motif, Inc. and Amazon' },
+]
 
+/** The graph around the portrait: a relation, then what it points to. */
+export const links: [string, string][] = [
+    ['leads', 'AI engineering'],
+    ['builds', 'Knowledge graphs'],
+    ['studied at', 'Cornell'],
+    ['served in', 'U.S. Army'],
+    ['aligns', 'Ontologies'],
+    ['studied at', 'Univ. of Florida'],
+]
+
+/** The page shows `figure` and `unit` as the headline of each project. */
 export const work = [
     {
         id: 'agilepulse',
         title: 'AgilePulse AI',
+        figure: '88,000+',
+        unit: 'project issues read each day',
+        stack: ['Machine learning', 'AI assistants', 'Predictive KPIs'],
         detail: 'An assistant that reads more than 88,000 project issues each day, flags risk early and sharpens predictive KPIs.',
     },
     {
         id: 'twingen',
         title: 'Twin Gen AI',
+        figure: 'Thousands',
+        unit: 'of hours of manual analysis removed',
+        stack: ['NLP', 'LLMs'],
         detail: 'An NLP and LLM pipeline that turns internal technical data into engineering insight. It removed thousands of hours of manual analysis.',
     },
     {
         id: 'etl',
         title: 'Enterprise ETL platform',
+        figure: '500+',
+        unit: 'manual reports replaced',
+        stack: ['Python', 'Docker', 'Kubernetes'],
         detail: 'One pipeline in Python, Docker and Kubernetes. It replaced more than 500 manual reports and saves more than $100K each year.',
     },
     {
         id: 'dx',
         title: 'Digital transformation platform',
+        figure: '200+',
+        unit: 'programs automated',
+        stack: ['Python', 'Django'],
         detail: 'A Django application that automates digital transformation processes for more than 200 programs.',
     },
 ]
@@ -278,7 +316,7 @@ export const faq = [
     },
     {
         q: 'Is Ariel Barboza a U.S. Army veteran?',
-        a: 'Yes. Ariel Barboza served in the U.S. Army from 2012 to 2016 as a 19K M1 Armor Crewman at Fort Bliss, Texas. He was a gunner and tank commander on the M1A2 Abrams main battle tank. His honors include the General George S. Patton Jr. Award, Excellence in Armor and the Army Achievement Medal.',
+        a: 'Yes. Ariel Barboza served in the U.S. Army from 2012 to 2016 as a 19K M1 Armor Crewman at Fort Bliss, Texas. He was a gunner on the M1A2 Abrams main battle tank. His honors include the General George S. Patton Jr. Award, Excellence in Armor and the Army Achievement Medal.',
     },
     {
         q: 'Where did Ariel Barboza study?',
@@ -292,39 +330,4 @@ export const faq = [
         q: 'How do I contact Ariel Barboza?',
         a: 'Send an email to ariel@arielbarboza.com, or send a message on LinkedIn at linkedin.com/in/abarboza.',
     },
-]
-
-/** Subject, predicate, object. The /sparql command queries these. */
-export const triples: [string, string, string][] = [
-    ['ariel', 'leads', 'ai_engineering'],
-    ['ariel', 'worksAt', 'lockheed_martin'],
-    ['ariel', 'servedIn', 'us_army'],
-    ['ariel', 'crewed', 'm1a2_abrams'],
-    ['ariel', 'livesIn', 'melbourne_florida'],
-    ['ariel', 'studiedAt', 'cornell'],
-    ['ariel', 'studiedAt', 'university_of_florida'],
-    ['ariel', 'speaks', 'english'],
-    ['ariel', 'speaks', 'spanish'],
-    ['ariel', 'develops', 'ontologies'],
-    ['ariel', 'develops', 'knowledge_graphs'],
-    ['ariel', 'built', 'agilepulse_ai'],
-    ['ariel', 'built', 'twin_gen_ai'],
-    ['ariel', 'built', 'etl_platform'],
-    ['ariel', 'built', 'dx_platform'],
-    ['ariel', 'loves', 'coffee'],
-    ['ariel', 'loves', 'surfing'],
-    ['ariel', 'loves', 'roller_coasters'],
-    ['ariel', 'loves', 'soccer'],
-    ['ariel', 'loves', 'football'],
-    ['agilepulse_ai', 'uses', 'machine_learning'],
-    ['twin_gen_ai', 'uses', 'llms'],
-    ['etl_platform', 'uses', 'python'],
-    ['etl_platform', 'uses', 'docker'],
-    ['etl_platform', 'uses', 'kubernetes'],
-    ['dx_platform', 'uses', 'django'],
-    ['ontologies', 'enables', 'automation'],
-    ['knowledge_graphs', 'enables', 'automation'],
-    ['lockheed_martin', 'industry', 'defense'],
-    ['us_army', 'awarded', 'patton_award'],
-    ['us_army', 'awarded', 'excellence_in_armor'],
 ]

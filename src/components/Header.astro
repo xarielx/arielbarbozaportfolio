@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro'
+
+const sections = ['Projects', 'Career', 'Skills', 'About']
+---
+
+<header class="top">
+    <nav class="wrap" aria-label="Main">
+        <a class="logo" href="#top" aria-label="Ariel Barboza, top of page">AB<span>.</span></a>
+        <div class="menu" id="menu">
+            {sections.map((name) => <a href={`#${name.toLowerCase()}`}>{name}</a>)}
+            <a class="button" href="#contact">Connect</a>
+        </div>
+        <button class="round" id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+            <Icon name="sun" /><Icon name="moon" />
+        </button>
+        <button class="round" id="menu-button" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+            <Icon name="menu" /><Icon name="close" />
+        </button>
+    </nav>
+</header>
+
+<script>
+    const root = document.documentElement
+    const theme = document.getElementById('theme')!
+    const button = document.getElementById('menu-button')!
+    const menu = document.getElementById('menu')!
+    const links = [...menu.querySelectorAll<HTMLAnchorElement>('a:not(.button)')]
+
+    const showTheme = () => theme.setAttribute('aria-pressed', String(root.classList.contains('dark')))
+    showTheme()
+    theme.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark')
+        showTheme()
+        try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light')
+        } catch {
+            // The browser blocks storage. The theme still changes for this visit.
+        }
+    })
+
+    const setMenu = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open))
+        menu.classList.toggle('open', open)
+    }
+    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'))
+    menu.addEventListener('click', () => setMenu(false))
+    addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu.classList.contains('open')) return
+        setMenu(false)
+        button.focus()
+    })
+
+    // Mark the menu link of the section in view.
+    const seen = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                const link = links.find((item) => item.hash === `#${entry.target.id}`)
+                if (entry.isIntersecting) link?.setAttribute('aria-current', 'true')
+                else link?.removeAttribute('aria-current')
+            }
+        },
+        { rootMargin: '-30% 0px -69% 0px' },
+    )
+    document.querySelectorAll('section[id]').forEach((section) => seen.observe(section))
+</script>
