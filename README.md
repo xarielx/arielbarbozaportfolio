@@ -28,7 +28,7 @@ Edit `src/data/record.ts`. The command line, the manual page, the SPARQL command
 
 The build makes these outputs from the record:
 
-- The manual page has the full career record as static HTML. Crawlers do not need JavaScript to read it.
+- The manual page has the full career record as static HTML. Crawlers do not need JavaScript to read it. The role details, the questions and the full description are in closed `details` elements. This keeps the page short for people, and the text stays in the HTML.
 - `src/data/schema.ts` makes the schema.org graph for the home page: `WebSite`, `ProfilePage`, `Person` and `FAQPage`.
 - `src/data/llms.ts` makes `/llms.txt`, a short index, and `/llms-full.txt`, the full record in Markdown.
 - `public/robots.txt` permits all crawlers and names the AI crawlers.
